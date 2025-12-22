@@ -8,11 +8,11 @@
 #ifndef __FAL_H
 #define __FAL_H
 
-#include "stm32f10x.h"
-#include <stdint.h>
-#include <stdbool.h>
-#include "common.h"
 #include "FAL_cfg.h"
+#include "common.h"
+#include "stm32f10x.h"
+#include <stdbool.h>
+#include <stdint.h>
 
 /* ========== 类型定义 ========== */
 
@@ -28,23 +28,23 @@ typedef struct
 /* Flash设备结构体 */
 typedef struct
 {
-    char name[FLASH_NAME_MAX];
-    uint32_t addr;
-    size_t len;
-    size_t blk_size;
-    size_t write_gran; /* 写入粒度(字节) */
+    char               name[FLASH_NAME_MAX];
+    uint32_t           addr;
+    size_t             len;
+    size_t             blk_size;
+    size_t             write_gran; /* 写入粒度(字节) */
     const flash_ops_t *ops;
 } flash_dev_t;
 /* Flash分区结构体 */
 typedef struct
 {
-    char name[FLASH_NAME_MAX];
+    char               name[FLASH_NAME_MAX];
     const flash_dev_t *dev;
-    uint32_t offset;
-    size_t len;
-    bool write_protect;      /* 写保护 */
-    bool erase_before_write; /* 写前擦除 */
-    bool verify_write;       /* 写后校验 */
+    uint32_t           offset;
+    size_t             len;
+    bool               write_protect;      /* 写保护 */
+    bool               erase_before_write; /* 写前擦除 */
+    bool               verify_write;       /* 写后校验 */
 } flash_part_t;
 
 /* Flash操作状态 */
@@ -63,8 +63,8 @@ typedef enum
 /* ========== 外部配置(定义在FAL_cfg.c) ========== */
 
 extern const flash_part_t g_flash_part_table[];
-extern const uint32_t g_flash_part_count;
-extern int flash_dev_init(void);
+extern const uint32_t     g_flash_part_count;
+extern int                flash_dev_init(void);
 
 /* ========== API接口 ========== */
 

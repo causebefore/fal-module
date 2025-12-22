@@ -6,8 +6,8 @@
  */
 
 #include "FAL.h"
-#include <string.h>
 #include <stdio.h>
+#include <string.h>
 
 #ifdef DEBUG
 #define FLASH_DBG(fmt, ...) printf("[FLASH] " fmt "\r\n", ##__VA_ARGS__)
@@ -21,7 +21,7 @@
 
 /* ========== 私有变量 ========== */
 
-static bool g_initialized = false;
+static bool    g_initialized = false;
 static uint8_t g_verify_buf[FLASH_VERIFY_BUF_SIZE];
 
 /* ========== 私有函数声明 ========== */
@@ -96,7 +96,8 @@ flash_err_t flash_read(const char *name, uint32_t offset, uint8_t *data, uint32_
     }
 
     uint32_t addr = p->dev->addr + p->offset + offset;
-    if (p->dev == NULL || p->dev->ops == NULL || p->dev->ops->read == NULL || p->dev->ops->write == NULL || p->dev->ops->erase == NULL)
+    if (p->dev == NULL || p->dev->ops == NULL || p->dev->ops->read == NULL || p->dev->ops->write == NULL ||
+        p->dev->ops->erase == NULL)
     {
         return FLASH_ERR;
     }
@@ -136,16 +137,17 @@ flash_err_t flash_write(const char *name, uint32_t offset, const uint8_t *data, 
     }
 
     uint32_t addr = p->dev->addr + p->offset + offset;
-    if (p->dev == NULL || p->dev->ops == NULL || p->dev->ops->read == NULL || p->dev->ops->write == NULL || p->dev->ops->erase == NULL)
+    if (p->dev == NULL || p->dev->ops == NULL || p->dev->ops->read == NULL || p->dev->ops->write == NULL ||
+        p->dev->ops->erase == NULL)
     {
         return FLASH_ERR;
     }
     /* 写前擦除 */
     if (p->erase_before_write)
     {
-        uint32_t blk = p->dev->blk_size;
-        uint32_t start_blk = offset / blk;
-        uint32_t end_blk = (offset + size - 1) / blk;
+        uint32_t blk        = p->dev->blk_size;
+        uint32_t start_blk  = offset / blk;
+        uint32_t end_blk    = (offset + size - 1) / blk;
         uint32_t erase_size = (end_blk - start_blk + 1) * blk;
         uint32_t erase_addr = p->dev->addr + p->offset + start_blk * blk;
 
@@ -197,7 +199,8 @@ flash_err_t flash_erase(const char *name, uint32_t offset, uint32_t size)
     }
 
     uint32_t addr = p->dev->addr + p->offset + offset;
-    if (p->dev == NULL || p->dev->ops == NULL || p->dev->ops->read == NULL || p->dev->ops->write == NULL || p->dev->ops->erase == NULL)
+    if (p->dev == NULL || p->dev->ops == NULL || p->dev->ops->read == NULL || p->dev->ops->write == NULL ||
+        p->dev->ops->erase == NULL)
     {
         return FLASH_ERR;
     }
@@ -224,7 +227,8 @@ flash_err_t flash_erase_part(const char *name)
     {
         return FLASH_ERR_PART;
     }
-    if (p->dev == NULL || p->dev->ops == NULL || p->dev->ops->read == NULL || p->dev->ops->write == NULL || p->dev->ops->erase == NULL)
+    if (p->dev == NULL || p->dev->ops == NULL || p->dev->ops->read == NULL || p->dev->ops->write == NULL ||
+        p->dev->ops->erase == NULL)
     {
         return FLASH_ERR;
     }
@@ -241,9 +245,9 @@ flash_err_t flash_verify(const char *name, uint32_t offset, const uint8_t *data,
     {
         return FLASH_ERR_PARAM;
     }
-    uint32_t remaining = size;
-    uint32_t cur_offset = offset;
-    const uint8_t *cur_data = data;
+    uint32_t       remaining  = size;
+    uint32_t       cur_offset = offset;
+    const uint8_t *cur_data   = data;
 
     while (remaining > 0)
     {
@@ -320,7 +324,10 @@ void flash_print_parts(void)
     {
         const flash_part_t *p = &g_part_table[i];
         printf("%-12s %-10s 0x%08X %-8u %-4s\n",
-               p->name, p->dev->name, p->offset, p->len,
+               p->name,
+               p->dev->name,
+               p->offset,
+               p->len,
                p->write_protect ? "Yes" : "No");
     }
 }

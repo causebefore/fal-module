@@ -17,14 +17,14 @@
 #ifndef __FAL_PORT_H
 #define __FAL_PORT_H
 
-#include <stdint.h>
 #include <stddef.h>
+#include <stdint.h>
 
 /* 错误码定义 */
-#define FLASH_HW_OK                 0
-#define FLASH_HW_ERROR             -1
-#define FLASH_HW_TIMEOUT           -2
-#define FLASH_HW_INVALID_PARAM     -3
+#define FLASH_HW_OK            0
+#define FLASH_HW_ERROR         -1
+#define FLASH_HW_TIMEOUT       -2
+#define FLASH_HW_INVALID_PARAM -3
 
 /* 硬件操作接口声明 */
 

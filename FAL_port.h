@@ -43,7 +43,7 @@ int internal_flash_init(void);
  * @param  size: 读取大小
  * @retval 实际读取大小，<0表示错误
  */
-int internal_flash_read(uint32_t addr, uint8_t *buf, size_t size);
+int internal_flash_read(uint32_t addr, uint8_t* buf, size_t size);
 
 /**
  * @brief  写入内部Flash数据
@@ -52,7 +52,7 @@ int internal_flash_read(uint32_t addr, uint8_t *buf, size_t size);
  * @param  size: 写入大小
  * @retval 实际写入大小，<0表示错误
  */
-int internal_flash_write(uint32_t addr, const uint8_t *buf, size_t size);
+int internal_flash_write(uint32_t addr, const uint8_t* buf, size_t size);
 
 /**
  * @brief  擦除内部Flash数据
@@ -77,7 +77,7 @@ int spi_flash_init(void);
  * @param  size: 读取大小
  * @retval 实际读取大小，<0表示错误
  */
-int spi_flash_read(uint32_t addr, uint8_t *buf, size_t size);
+int spi_flash_read(uint32_t addr, uint8_t* buf, size_t size);
 
 /**
  * @brief  写入SPI Flash数据
@@ -86,7 +86,7 @@ int spi_flash_read(uint32_t addr, uint8_t *buf, size_t size);
  * @param  size: 写入大小
  * @retval 实际写入大小，<0表示错误
  */
-int spi_flash_write(uint32_t addr, const uint8_t *buf, size_t size);
+int spi_flash_write(uint32_t addr, const uint8_t* buf, size_t size);
 
 /**
  * @brief  擦除SPI Flash数据

@@ -14,17 +14,17 @@
 
 /* 调试输出宏 */
 #ifdef DEBUG
-#include <stdio.h>
-#define HW_DEBUG(fmt, ...) printf("[FLASH_HW] " fmt "\r\n", ##__VA_ARGS__)
-#define HW_ERROR(fmt, ...) printf("[FLASH_HW ERROR] " fmt "\r\n", ##__VA_ARGS__)
+    #include <stdio.h>
+    #define HW_DEBUG(fmt, ...) printf("[FLASH_HW] " fmt "\r\n", ##__VA_ARGS__)
+    #define HW_ERROR(fmt, ...) printf("[FLASH_HW ERROR] " fmt "\r\n", ##__VA_ARGS__)
 #else
-#define HW_DEBUG(fmt, ...)
-#define HW_ERROR(fmt, ...)
+    #define HW_DEBUG(fmt, ...)
+    #define HW_ERROR(fmt, ...)
 #endif
 
 /* SPI Flash ID定义 */
 #ifndef sFLASH_ID
-#define sFLASH_ID 0XEF4017 /* W25Q64 */
+    #define sFLASH_ID 0XEF4017 /* W25Q64 */
 #endif
 
 /* ========== 内部Flash硬件接口实现 ========== */
@@ -42,7 +42,7 @@ int internal_flash_init(void)
 /**
  * @brief  读取内部Flash数据
  */
-int internal_flash_read(uint32_t addr, uint8_t *buf, size_t size)
+int internal_flash_read(uint32_t addr, uint8_t* buf, size_t size)
 {
     if (buf == NULL || size == 0)
     {
@@ -62,14 +62,14 @@ int internal_flash_read(uint32_t addr, uint8_t *buf, size_t size)
 /**
  * @brief  写入内部Flash数据
  */
-int internal_flash_write(uint32_t addr, const uint8_t *buf, size_t size)
+int internal_flash_write(uint32_t addr, const uint8_t* buf, size_t size)
 {
     if (buf == NULL || size == 0)
     {
         return FLASH_HW_INVALID_PARAM;
     }
 
-    int result = bsp_WriteFlash(addr, (uint8_t *) buf, size);
+    int result = bsp_WriteFlash(addr, (uint8_t*) buf, size);
     if (result <= 0)
     {
         HW_ERROR("Internal flash write failed at 0x%08X", addr);
@@ -124,7 +124,7 @@ int spi_flash_init(void)
 /**
  * @brief  读取SPI Flash数据
  */
-int spi_flash_read(uint32_t addr, uint8_t *buf, size_t size)
+int spi_flash_read(uint32_t addr, uint8_t* buf, size_t size)
 {
     if (buf == NULL || size == 0)
     {
@@ -139,14 +139,14 @@ int spi_flash_read(uint32_t addr, uint8_t *buf, size_t size)
 /**
  * @brief  写入SPI Flash数据
  */
-int spi_flash_write(uint32_t addr, const uint8_t *buf, size_t size)
+int spi_flash_write(uint32_t addr, const uint8_t* buf, size_t size)
 {
     if (buf == NULL || size == 0)
     {
         return FLASH_HW_INVALID_PARAM;
     }
 
-    SPI_FLASH_BufferWrite((uint8_t *) buf, addr, size);
+    SPI_FLASH_BufferWrite((uint8_t*) buf, addr, size);
     /* SPI Flash写入通常不返回错误，假设总是成功 */
     return size;
 }

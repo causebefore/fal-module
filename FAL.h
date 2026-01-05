@@ -11,6 +11,7 @@
 #include "FAL_cfg.h"
 #include "common.h"
 #include "stm32f10x.h"
+
 #include <stdbool.h>
 #include <stdint.h>
 
@@ -20,8 +21,8 @@
 typedef struct
 {
     int (*init)(void);
-    int (*read)(uint32_t addr, uint8_t *buf, size_t size);
-    int (*write)(uint32_t addr, const uint8_t *buf, size_t size);
+    int (*read)(uint32_t addr, uint8_t* buf, size_t size);
+    int (*write)(uint32_t addr, const uint8_t* buf, size_t size);
     int (*erase)(uint32_t addr, size_t size);
 } flash_ops_t;
 
@@ -33,13 +34,13 @@ typedef struct
     size_t             len;
     size_t             blk_size;
     size_t             write_gran; /* 写入粒度(字节) */
-    const flash_ops_t *ops;
+    const flash_ops_t* ops;
 } flash_dev_t;
 /* Flash分区结构体 */
 typedef struct
 {
     char               name[FLASH_NAME_MAX];
-    const flash_dev_t *dev;
+    const flash_dev_t* dev;
     uint32_t           offset;
     size_t             len;
     bool               write_protect;      /* 写保护 */
@@ -81,37 +82,37 @@ void flash_deinit(void);
 /**
  * @brief  根据名称查找分区
  */
-const flash_part_t *flash_find_part(const char *name);
+const flash_part_t* flash_find_part(const char* name);
 
 /**
  * @brief  读取Flash数据
  */
-flash_err_t flash_read(const char *name, uint32_t offset, uint8_t *data, uint32_t size);
+flash_err_t flash_read(const char* name, uint32_t offset, uint8_t* data, uint32_t size);
 
 /**
  * @brief  写入Flash数据
  */
-flash_err_t flash_write(const char *name, uint32_t offset, const uint8_t *data, uint32_t size);
+flash_err_t flash_write(const char* name, uint32_t offset, const uint8_t* data, uint32_t size);
 
 /**
  * @brief  擦除Flash扇区
  */
-flash_err_t flash_erase(const char *name, uint32_t offset, uint32_t size);
+flash_err_t flash_erase(const char* name, uint32_t offset, uint32_t size);
 
 /**
  * @brief  擦除整个分区
  */
-flash_err_t flash_erase_part(const char *name);
+flash_err_t flash_erase_part(const char* name);
 
 /**
  * @brief  校验Flash数据
  */
-flash_err_t flash_verify(const char *name, uint32_t offset, const uint8_t *data, uint32_t size);
+flash_err_t flash_verify(const char* name, uint32_t offset, const uint8_t* data, uint32_t size);
 
 /**
  * @brief  安全写入（带校验和重试）
  */
-flash_err_t flash_safe_write(const char *name, uint32_t offset, const uint8_t *data, uint32_t size);
+flash_err_t flash_safe_write(const char* name, uint32_t offset, const uint8_t* data, uint32_t size);
 
 /* 调试接口 */
 #ifdef DEBUG

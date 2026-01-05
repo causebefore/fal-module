@@ -73,12 +73,12 @@ static const flash_dev_t g_spi_dev = {
 
 const flash_part_t g_flash_part_table[] = {
     /* 名称          设备            偏移量                 大小      写保护 擦后写 校验 */
-    {"bootloader", &g_internal_dev, 0x00000000,       (64 * 1024),  true, false, false},
-    {       "app", &g_internal_dev, 0x00010000,      (128 * 1024),  true, false, false},
-    {  "download", &g_internal_dev, 0x00020000,      (128 * 1024), false, false, false},
-    {        "kv", &g_internal_dev, 0x00030000,       (16 * 1024), false, false, false},
-    {      "user", &g_internal_dev, 0x00040000,       (16 * 1024), false, false, false},
-    {  "littlefs",      &g_spi_dev, 0x00000000, (4 * 1024 * 1024), false, false, false},
+    {"bootloader", &g_internal_dev, 0x00000000, (64 * 1024),       true,  false, false},
+    {"app",        &g_internal_dev, 0x00010000, (128 * 1024),      true,  false, false},
+    {"download",   &g_internal_dev, 0x00020000, (128 * 1024),      false, false, false},
+    {"kv",         &g_internal_dev, 0x00030000, (16 * 1024),       false, false, false},
+    {"user",       &g_internal_dev, 0x00040000, (16 * 1024),       false, false, false},
+    {"littlefs",   &g_spi_dev,      0x00000000, (4 * 1024 * 1024), false, false, false},
 };
 
 const uint32_t g_flash_part_count = sizeof(g_flash_part_table) / sizeof(flash_part_t);
@@ -89,7 +89,7 @@ int flash_dev_init(void)
 {
     for (uint32_t i = 0; i < g_flash_part_count; i++)
     {
-        const flash_dev_t *dev = g_flash_part_table[i].dev;
+        const flash_dev_t* dev = g_flash_part_table[i].dev;
         if (dev == NULL)
         {
             return -1;

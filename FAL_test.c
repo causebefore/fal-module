@@ -6,6 +6,7 @@
  */
 
 #include "FAL.h"
+
 #include <stdio.h>
 #include <string.h>
 
@@ -19,20 +20,21 @@ static uint32_t g_test_pass = 0;
 static uint32_t g_test_fail = 0;
 
 /* 测试宏 */
-#define TEST_ASSERT(cond, msg)            \
-    do                                    \
-    {                                     \
-        if (cond)                         \
-        {                                 \
-            printf("  [PASS] %s\n", msg); \
-            g_test_pass++;                \
-        }                                 \
-        else                              \
-        {                                 \
-            printf("  [FAIL] %s\n", msg); \
-            g_test_fail++;                \
-        }                                 \
-    } while (0)
+#define TEST_ASSERT(cond, msg)                                                                                         \
+    do                                                                                                                 \
+    {                                                                                                                  \
+        if (cond)                                                                                                      \
+        {                                                                                                              \
+            printf("  [PASS] %s\n", msg);                                                                              \
+            g_test_pass++;                                                                                             \
+        }                                                                                                              \
+        else                                                                                                           \
+        {                                                                                                              \
+            printf("  [FAIL] %s\n", msg);                                                                              \
+            g_test_fail++;                                                                                             \
+        }                                                                                                              \
+    }                                                                                                                  \
+    while (0)
 
 #define TEST_BEGIN(name) printf("\n=== Test: %s ===\n", name)
 #define TEST_END()
@@ -61,7 +63,7 @@ static void test_find_part(void)
 {
     TEST_BEGIN("flash_find_part");
 
-    const flash_part_t *p;
+    const flash_part_t* p;
 
     /* 查找存在的分区 */
     p = flash_find_part(PART_NAME_USER);
@@ -92,7 +94,7 @@ static void test_read_write_erase(void)
     TEST_BEGIN("read/write/erase on 'user' partition");
 
     flash_err_t err;
-    const char *part   = PART_NAME_USER;
+    const char* part   = PART_NAME_USER;
     uint32_t    offset = 0;
 
     /* 准备测试数据 */
@@ -144,7 +146,7 @@ static void test_verify(void)
     TEST_BEGIN("flash_verify");
 
     flash_err_t err;
-    const char *part   = PART_NAME_USER;
+    const char* part   = PART_NAME_USER;
     uint32_t    offset = 0;
 
     /* 校验刚写入的数据 */
@@ -168,7 +170,7 @@ static void test_safe_write(void)
     TEST_BEGIN("flash_safe_write");
 
     flash_err_t err;
-    const char *part   = PART_NAME_USER;
+    const char* part   = PART_NAME_USER;
     uint32_t    offset = 4096; /* 使用不同的偏移 */
 
     /* 准备数据 */
@@ -196,7 +198,7 @@ static void test_write_protect(void)
     TEST_BEGIN("write protect on 'bootloader' partition");
 
     flash_err_t err;
-    const char *part = PART_NAME_BOOTLOADER;
+    const char* part = PART_NAME_BOOTLOADER;
 
     /* 写入应被拒绝 */
     err = flash_write(part, 0, g_write_buf, TEST_BUF_SIZE);
@@ -231,7 +233,7 @@ static void test_param_error(void)
     TEST_ASSERT(err == FLASH_ERR_PARAM, "read with size=0 returns FLASH_ERR_PARAM");
 
     /* 越界访问 */
-    const flash_part_t *p = flash_find_part(PART_NAME_USER);
+    const flash_part_t* p = flash_find_part(PART_NAME_USER);
     if (p)
     {
         err = flash_read(PART_NAME_USER, p->len, g_read_buf, 1);

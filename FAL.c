@@ -6,13 +6,14 @@
  */
 
 #include "FAL.h"
+
 #include <stdio.h>
 #include <string.h>
 
 #ifdef DEBUG
-#define FLASH_DBG(fmt, ...) printf("[FLASH] " fmt "\r\n", ##__VA_ARGS__)
+    #define FLASH_DBG(fmt, ...) printf("[FLASH] " fmt "\r\n", ##__VA_ARGS__)
 #else
-#define FLASH_DBG(fmt, ...)
+    #define FLASH_DBG(fmt, ...)
 #endif
 
 /* 使用FAL_cfg.c中定义的分区表 */
@@ -26,7 +27,7 @@ static uint8_t g_verify_buf[FLASH_VERIFY_BUF_SIZE];
 
 /* ========== 私有函数声明 ========== */
 
-static bool check_access(const flash_part_t *p, uint32_t offset, uint32_t size);
+static bool check_access(const flash_part_t* p, uint32_t offset, uint32_t size);
 
 /* ========== API实现 ========== */
 
@@ -55,7 +56,7 @@ void flash_deinit(void)
     g_initialized = false;
 }
 
-const flash_part_t *flash_find_part(const char *name)
+const flash_part_t* flash_find_part(const char* name)
 {
     if (name == NULL)
     {
@@ -73,7 +74,7 @@ const flash_part_t *flash_find_part(const char *name)
     return NULL;
 }
 
-flash_err_t flash_read(const char *name, uint32_t offset, uint8_t *data, uint32_t size)
+flash_err_t flash_read(const char* name, uint32_t offset, uint8_t* data, uint32_t size)
 {
     if (!g_initialized || data == NULL || size == 0)
     {
@@ -83,7 +84,7 @@ flash_err_t flash_read(const char *name, uint32_t offset, uint8_t *data, uint32_
     {
         return FLASH_ERR_PARAM;
     }
-    const flash_part_t *p = flash_find_part(name);
+    const flash_part_t* p = flash_find_part(name);
     if (p == NULL)
     {
         return FLASH_ERR_PART;
@@ -110,7 +111,7 @@ flash_err_t flash_read(const char *name, uint32_t offset, uint8_t *data, uint32_
     return FLASH_OK;
 }
 
-flash_err_t flash_write(const char *name, uint32_t offset, const uint8_t *data, uint32_t size)
+flash_err_t flash_write(const char* name, uint32_t offset, const uint8_t* data, uint32_t size)
 {
     if (!g_initialized || data == NULL || size == 0)
     {
@@ -120,7 +121,7 @@ flash_err_t flash_write(const char *name, uint32_t offset, const uint8_t *data, 
     {
         return FLASH_ERR_PARAM;
     }
-    const flash_part_t *p = flash_find_part(name);
+    const flash_part_t* p = flash_find_part(name);
     if (p == NULL)
     {
         return FLASH_ERR_PART;
@@ -172,7 +173,7 @@ flash_err_t flash_write(const char *name, uint32_t offset, const uint8_t *data, 
     return FLASH_OK;
 }
 
-flash_err_t flash_erase(const char *name, uint32_t offset, uint32_t size)
+flash_err_t flash_erase(const char* name, uint32_t offset, uint32_t size)
 {
     if (!g_initialized || size == 0)
     {
@@ -182,7 +183,7 @@ flash_err_t flash_erase(const char *name, uint32_t offset, uint32_t size)
     {
         return FLASH_ERR_PARAM;
     }
-    const flash_part_t *p = flash_find_part(name);
+    const flash_part_t* p = flash_find_part(name);
     if (p == NULL)
     {
         return FLASH_ERR_PART;
@@ -212,7 +213,7 @@ flash_err_t flash_erase(const char *name, uint32_t offset, uint32_t size)
     return FLASH_OK;
 }
 
-flash_err_t flash_erase_part(const char *name)
+flash_err_t flash_erase_part(const char* name)
 {
     if (!g_initialized)
     {
@@ -222,7 +223,7 @@ flash_err_t flash_erase_part(const char *name)
     {
         return FLASH_ERR_PARAM;
     }
-    const flash_part_t *p = flash_find_part(name);
+    const flash_part_t* p = flash_find_part(name);
     if (p == NULL)
     {
         return FLASH_ERR_PART;
@@ -235,7 +236,7 @@ flash_err_t flash_erase_part(const char *name)
     return flash_erase(name, 0, p->len);
 }
 
-flash_err_t flash_verify(const char *name, uint32_t offset, const uint8_t *data, uint32_t size)
+flash_err_t flash_verify(const char* name, uint32_t offset, const uint8_t* data, uint32_t size)
 {
     if (!g_initialized || data == NULL || size == 0)
     {
@@ -247,7 +248,7 @@ flash_err_t flash_verify(const char *name, uint32_t offset, const uint8_t *data,
     }
     uint32_t       remaining  = size;
     uint32_t       cur_offset = offset;
-    const uint8_t *cur_data   = data;
+    const uint8_t* cur_data   = data;
 
     while (remaining > 0)
     {
@@ -272,7 +273,7 @@ flash_err_t flash_verify(const char *name, uint32_t offset, const uint8_t *data,
     return FLASH_OK;
 }
 
-flash_err_t flash_safe_write(const char *name, uint32_t offset, const uint8_t *data, uint32_t size)
+flash_err_t flash_safe_write(const char* name, uint32_t offset, const uint8_t* data, uint32_t size)
 {
     flash_err_t err;
     if (!g_initialized || data == NULL || size == 0)
@@ -308,7 +309,7 @@ flash_err_t flash_safe_write(const char *name, uint32_t offset, const uint8_t *d
 
 /* ========== 私有函数实现 ========== */
 
-static bool check_access(const flash_part_t *p, uint32_t offset, uint32_t size)
+static bool check_access(const flash_part_t* p, uint32_t offset, uint32_t size)
 {
     return (offset < p->len) && ((offset + size) <= p->len);
 }
@@ -322,7 +323,7 @@ void flash_print_parts(void)
 
     for (uint32_t i = 0; i < g_part_count; i++)
     {
-        const flash_part_t *p = &g_part_table[i];
+        const flash_part_t* p = &g_part_table[i];
         printf("%-12s %-10s 0x%08X %-8u %-4s\n",
                p->name,
                p->dev->name,
